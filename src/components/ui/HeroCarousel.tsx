@@ -4,11 +4,31 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-const slides = [
+type ImageSlide = {
+  type?: "image";
+  src: string;
+  alt: string;
+  objectPosition: string;
+};
+
+type VideoSlide = {
+  type: "video";
+  src: string;
+  alt: string;
+};
+
+type Slide = ImageSlide | VideoSlide;
+
+const slides: Slide[] = [
   {
     src: "/fuel-station.png",
     alt: "PCE charging station — ultra-fast EV charging bays with electric-blue canopy lighting",
     objectPosition: "center 55%",
+  },
+  {
+    type: "video",
+    src: "/hero-video.mp4",
+    alt: "PCE Energy in action",
   },
   {
     src: "/energy-source.png",
@@ -18,24 +38,60 @@ const slides = [
 ];
 
 const DURATION = 13000;
-const FADE_DURATION = 1.5; // seconds
+const VIDEO_EXTRA = 2000; // extra ms buffer after video ends before advancing
+const FADE_DURATION = 1.5;
 const ZOOM = 1.07;
+
+function VideoSlideEl({ src, onEnded }: { src: string; onEnded: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.currentTime = 0;
+    el.play().catch(() => {});
+  }, [src]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      autoPlay
+      muted
+      playsInline
+      onEnded={onEnded}
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+      }}
+    />
+  );
+}
 
 export function HeroCarousel() {
   const [current, setCurrent] = useState(0);
-  // Track whether we've moved past the first slide (skip initial fade for slide 0)
   const [hasCycled, setHasCycled] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isVideo = slides[current].type === "video";
 
   const advance = useCallback(() => {
     setHasCycled(true);
     setCurrent((c) => (c + 1) % slides.length);
   }, []);
 
+  // For image slides use a fixed timer; video slides self-advance via onEnded
   useEffect(() => {
+    if (isVideo) return; // video drives its own timing
     timerRef.current = setTimeout(advance, DURATION);
     return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [current, advance]);
+  }, [current, advance, isVideo]);
+
+  const handleVideoEnded = useCallback(() => {
+    timerRef.current = setTimeout(advance, VIDEO_EXTRA);
+  }, [advance]);
 
   return (
     <div className="absolute inset-0 overflow-hidden">
@@ -44,36 +100,42 @@ export function HeroCarousel() {
         <motion.div
           key={current}
           className="absolute inset-0"
-          // First render: appear immediately. Subsequent: fade in
           initial={{ opacity: hasCycled ? 0 : 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: FADE_DURATION, ease: "easeInOut" }}
         >
-          {/* Ken Burns zoom layer */}
-          <motion.div
-            className="absolute inset-0"
-            initial={{ scale: 1 }}
-            animate={{ scale: ZOOM }}
-            transition={{
-              duration: DURATION / 1000 + FADE_DURATION,
-              ease: "linear",
-            }}
-          >
-            <Image
-              src={slides[current].src}
-              alt={slides[current].alt}
-              fill
-              className="object-cover hero-slide-img"
-              style={{ objectPosition: slides[current].objectPosition }}
-              priority={current === 0}
-              sizes="100vw"
+          {isVideo ? (
+            <VideoSlideEl
+              src={(slides[current] as VideoSlide).src}
+              onEnded={handleVideoEnded}
             />
-          </motion.div>
+          ) : (
+            /* Ken Burns zoom only for image slides */
+            <motion.div
+              className="absolute inset-0"
+              initial={{ scale: 1 }}
+              animate={{ scale: ZOOM }}
+              transition={{
+                duration: DURATION / 1000 + FADE_DURATION,
+                ease: "linear",
+              }}
+            >
+              <Image
+                src={(slides[current] as ImageSlide).src}
+                alt={(slides[current] as ImageSlide).alt}
+                fill
+                className="object-cover hero-slide-img"
+                style={{ objectPosition: (slides[current] as ImageSlide).objectPosition }}
+                priority={current === 0}
+                sizes="100vw"
+              />
+            </motion.div>
+          )}
         </motion.div>
       </AnimatePresence>
 
-      {/* Cinematic overlay — dual gradient for text legibility */}
+      {/* Cinematic overlay */}
       <div
         className="absolute inset-0 pointer-events-none z-10"
         style={{
@@ -111,16 +173,18 @@ export function HeroCarousel() {
         ))}
       </div>
 
-      {/* Progress bar */}
+      {/* Progress bar — only for image slides (video length is variable) */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-white/10 z-20">
-        <motion.div
-          key={`prog-${current}`}
-          className="h-full origin-left"
-          style={{ background: "linear-gradient(90deg, #0058B3, #30E7ED)" }}
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: DURATION / 1000, ease: "linear" }}
-        />
+        {!isVideo && (
+          <motion.div
+            key={`prog-${current}`}
+            className="h-full origin-left"
+            style={{ background: "linear-gradient(90deg, #0058B3, #30E7ED)" }}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: DURATION / 1000, ease: "linear" }}
+          />
+        )}
       </div>
     </div>
   );
