@@ -65,10 +65,7 @@ function VideoSlideEl({ src, onEnded }: { src: string; onEnded: () => void }) {
         inset: 0,
         width: "100%",
         height: "100%",
-        objectFit: "contain",
-        objectPosition: "center center",
-        background: "#000",
-        imageRendering: "auto",
+        objectFit: "cover",
       }}
     />
   );
