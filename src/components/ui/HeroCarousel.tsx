@@ -135,19 +135,23 @@ export function HeroCarousel() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Cinematic overlay */}
+      {/* Cinematic overlay — lighter on video slide */}
       <div
         className="absolute inset-0 pointer-events-none z-10"
         style={{
-          background:
-            "linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.15) 100%)",
+          background: isVideo
+            ? "linear-gradient(to right, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.06) 55%, rgba(0,0,0,0.02) 100%)"
+            : "linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.15) 100%)",
+          transition: "background 1s ease",
         }}
       />
       <div
         className="absolute inset-0 pointer-events-none z-10"
         style={{
-          background:
-            "linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%)",
+          background: isVideo
+            ? "linear-gradient(to top, rgba(0,0,0,0.12) 0%, transparent 40%)"
+            : "linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 50%)",
+          transition: "background 1s ease",
         }}
       />
 
