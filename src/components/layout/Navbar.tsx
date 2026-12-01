@@ -38,6 +38,7 @@ const PRODUCTS: ProductItem[] = [
   { label: "PCE App",              href: "/pce-app",               description: "Manage charging, payments, navigation and energy usage",         image: "/product-ev-app.png" },
   { label: "EV Service & Maintenance", href: "/products/ev-service", description: "Diagnostics, repairs & scheduled EV servicing.", image: "/product-ev-service.jpg" },
   { label: "Energy Storage Units", href: "/products/energy-storage", description: "Grid-scale battery systems for homes, businesses and operators",  image: "/product-storage-unit.png" },
+  { label: "Jackie AI",            href: "/products/jackie-ai",     description: "Your AI personal home assistant for energy, EV and everyday life",  image: "/product-jackie-ai.svg",   badge: "Coming Soon" },
   { label: "EV Power Banks",       description: "Portable emergency charging solutions for EV drivers",           image: "/product-power-bank.png",   badge: "Coming Soon", disabled: true },
 ];
 
@@ -95,7 +96,7 @@ function ProductsMegaMenu({ onClose, onEnter, onLeave }: {
           <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(255,255,255,0.25)", margin: "0 0 24px" }}>
             Products
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(5,1fr)", gap: 14 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(6,1fr)", gap: 14 }}>
             {PRODUCTS.map(product => <ProductCard key={product.label} product={product} onClose={onClose} />)}
           </div>
         </div>
@@ -368,6 +369,7 @@ function MobileDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
     { label: "PCE App",                  href: "/pce-app" },
     { label: "EV Service & Maintenance", href: "/products/ev-service" },
     { label: "Energy Storage Units",     href: "/products/energy-storage" },
+    { label: "Jackie AI",                href: "/products/jackie-ai", badge: "Coming Soon" },
     { label: "EV Power Banks",           badge: "Coming Soon", disabled: true },
   ];
   const mobileCompany = [

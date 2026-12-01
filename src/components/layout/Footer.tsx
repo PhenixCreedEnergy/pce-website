@@ -8,6 +8,7 @@ const columns = [
       { label: "Charging Network", href: "/charging-network" },
       { label: "PCE App",          href: "/pce-app" },
       { label: "Energy Storage",   href: "/products/energy-storage" },
+      { label: "Jackie AI",        href: "/products/jackie-ai" },
       { label: "EV Power Banks" },
     ],
   },
