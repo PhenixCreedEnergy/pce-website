@@ -5,10 +5,13 @@ const partners: Partner[] = [
   { name: "Dyque", logo: "/partners/dyque.svg", width: 97, height: 26 },
   { name: "Enerplaz", logo: "/partners/enerplaz.png", width: 240, height: 64 },
   { name: "Echelon Properties", logo: "/partners/echelon.png", width: 480, height: 60 },
-  { name: "Lagos Offline Properties", height: 0 },
+  { name: "Lagos Off Plan Property", logo: "/partners/lagos-off-plan.png", width: 372, height: 48 },
   { name: "VFD Microfinance Bank", logo: "/partners/vfd-mfb.png", width: 480, height: 52 },
   { name: "Nomba", logo: "/partners/nomba.png", width: 240, height: 28 },
   { name: "Zieon Energies", logo: "/partners/zieon-mark.svg", width: 293, height: 34, wordmark: true },
+  { name: "Zenith Bank", logo: "/partners/zenith.png", width: 572, height: 60 },
+  { name: "Mutual Benefits Assurance", logo: "/partners/mutual-benefits.jpg", width: 480, height: 56 },
+  { name: "Conelli Engineering", logo: "/partners/conelli.png", width: 363, height: 40 },
 ];
 
 function PartnerTile({ partner }: { partner: Partner }) {
@@ -56,7 +59,7 @@ export function PartnersMarquee() {
       </div>
       <div style={{ maskImage: mask, WebkitMaskImage: mask }}>
         {/* The list is rendered twice so the -50% translate loops seamlessly; the copy is hidden from screen readers. */}
-        <div className="flex w-max pce-marquee" style={{ animationDuration: "40s" }}>
+        <div className="flex w-max pce-marquee" style={{ animationDuration: "55s" }}>
           <ul className="flex" style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {partners.map((p) => <PartnerTile key={p.name} partner={p} />)}
           </ul>

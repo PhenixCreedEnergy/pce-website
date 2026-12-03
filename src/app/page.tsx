@@ -43,11 +43,11 @@ export default function HomePage() {
       />
       <HeroSection />
       <StatsSection />
-      <PartnersMarquee />
       <WhatWeBuild />
       <AppPreviewSection />
       <InvestorTeaser />
       <CTASection />
+      <PartnersMarquee />
       <FinalCTASection />
     </>
   );
