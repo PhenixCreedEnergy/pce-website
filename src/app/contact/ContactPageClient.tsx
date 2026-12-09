@@ -178,7 +178,7 @@ export default function ContactPage() {
               <div className="relative aspect-[1028/1280] bg-pce-gray-light">
                 <Image
                   src="/project-sea-mall.jpg"
-                  alt="Sea Mall by Lagos Off Plan Property, powered by Phoenix Creed Energy"
+                  alt="Sea Mall, powered by Phoenix Creed Energy"
                   fill
                   sizes="(max-width: 768px) 100vw, 500px"
                   className="object-cover"
@@ -188,7 +188,7 @@ export default function ContactPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-deep-blue">Property partnership</p>
                 <h2 className="mt-3 text-2xl font-bold text-pce-dark sm:text-3xl">Sea Mall, powered by PCE</h2>
                 <p className="mt-4 text-sm leading-6 text-pce-gray sm:text-base sm:leading-7">
-                  Lagos Off Plan Property&apos;s Sea Mall is powered by Phoenix Creed Energy.
+                  Sea Mall is powered by Phoenix Creed Energy.
                 </p>
                 <p className="mt-3 text-sm leading-6 text-pce-gray sm:text-base sm:leading-7">
                   Developing or managing a property? Choose <span className="font-semibold text-pce-dark">Property partnership</span> in the form above, or email{" "}
