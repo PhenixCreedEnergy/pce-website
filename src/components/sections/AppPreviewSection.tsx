@@ -11,6 +11,7 @@ const SCREENS = [
   { label: "Station", src: "/Station detail.png", alt: "PCE app charging station details" },
   { label: "Charging", src: "/Charging.svg", alt: "PCE app charging session screen" },
   { label: "Payment", src: "/Payment.svg", alt: "PCE app payment screen" },
+  { label: "Jackie", src: "/Jackie.webp", alt: "Jackie, the PCE home assistant AI, in the PCE app" },
 ];
 
 const FEATURES = [
@@ -32,7 +33,7 @@ const FEATURES = [
   {
     icon: Wallet,
     title: "PCE Wallet",
-    desc: "One balance across 2,500+ stations. Auto-reload, instant receipts, no friction at the charger.",
+    desc: "One balance across every PCE station. Auto-reload, instant receipts, no friction at the charger.",
   },
   {
     icon: Zap,
@@ -193,7 +194,7 @@ export function AppPreviewSection() {
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-4 gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1" aria-label="Choose app screen">
+            <div className="mt-6 grid grid-cols-5 gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1" aria-label="Choose app screen">
               {SCREENS.map((screen, i) => (
                 <button
                   key={screen.label}

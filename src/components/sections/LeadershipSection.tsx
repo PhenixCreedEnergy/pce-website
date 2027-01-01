@@ -44,12 +44,12 @@ const members = [
     color: "#f472b6",
   },
   {
-    name: "Mr Issac",
+    name: "Onyeka Amos Okeke",
     role: "Lead Engineer",
     line: "Leading engineering, infrastructure deployment, maintenance, and technical excellence.",
-    photo: null,
-    facePos: "center 18%",
-    initials: "MI",
+    photo: "/team-amos.jpg",
+    facePos: "center 30%",
+    initials: "OO",
     color: "#34d399",
   },
   {
@@ -72,14 +72,25 @@ const members = [
   },
   {
     name: "Jessica Okere",
-    role: "Head of Marketing",
-    line: "Leading brand strategy, marketing campaigns, digital presence, and customer acquisition across Africa's EV market.",
+    role: "Executive Assistant",
+    line: "Supporting the executive team with scheduling, communications, coordination, and the day-to-day running of the office.",
     photo: "/team-jessica.jpg",
     facePos: "center 18%",
     initials: "JO",
     color: "#f9a8d4",
   },
+  {
+    name: "Iheanacho Excel Ndioma",
+    role: "Business Development Manager",
+    line: "Driving new business, nurturing client accounts and expanding Phoenix Creed Energy's footprint across new markets.",
+    photo: "/team-excel.jpg",
+    facePos: "center 35%",
+    initials: "IN",
+    color: "#c084fc",
+  },
 ];
+
+const PAGE_SIZE = 3;
 
 // Fixed card dimensions — every card is identical so the grid looks balanced.
 const CARD_AVATAR = 96;   // px — large enough to show full face
@@ -237,6 +248,9 @@ function MemberCard({ member, index }: { member: typeof members[0]; index: numbe
 }
 
 export function LeadershipSection() {
+  const [page, setPage] = useState(0);
+  const pageCount = Math.ceil(members.length / PAGE_SIZE);
+  const visibleMembers = members.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
   const headerRef = useRef<HTMLDivElement>(null);
   const headerInView = useInView(headerRef, { once: true, margin: "-6%" });
 
@@ -298,12 +312,48 @@ export function LeadershipSection() {
           </p>
         </motion.div>
 
-        <div id="leadership-members" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {members.map((member, i) => (
+        <div id="leadership-members" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6">
+          {visibleMembers.map((member, i) => (
             <MemberCard key={member.name} member={member} index={i} />
           ))}
         </div>
 
+        <nav aria-label="Team pagination" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => setPage(p => p - 1)}
+            disabled={page === 0}
+            aria-controls="leadership-members"
+            className="min-h-11 rounded-xl border border-white/15 px-4 text-sm text-white/80 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#30E7ED]"
+          >
+            Previous
+          </button>
+          {Array.from({ length: pageCount }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setPage(i)}
+              aria-label={`Team page ${i + 1}`}
+              aria-current={page === i ? "page" : undefined}
+              aria-controls="leadership-members"
+              className={`min-h-11 min-w-11 rounded-xl border text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#30E7ED] ${page === i ? "border-[#30E7ED]/40 bg-[#30E7ED]/10 text-[#30E7ED]" : "border-white/15 text-white/70 hover:bg-white/10"}`}
+            >
+              {i + 1}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setPage(p => p + 1)}
+            disabled={page === pageCount - 1}
+            aria-controls="leadership-members"
+            className="min-h-11 rounded-xl border border-white/15 px-4 text-sm text-white/80 hover:bg-white/10 disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#30E7ED]"
+          >
+            Next
+          </button>
+        </nav>
+        <p role="status" className="mt-4 text-center text-sm text-white/50">
+          Showing {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, members.length)} of {members.length} team members
+        </p>
 
       </div>
     </section>

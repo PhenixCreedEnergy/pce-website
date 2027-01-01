@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { StatsSection } from "@/components/sections/StatsSection";
+import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
 import { WhatWeBuild } from "@/components/sections/WhatWeBuild";
 import { AppPreviewSection } from "@/components/sections/AppPreviewSection";
 import { CityExperience } from "@/components/sections/CityExperience";
@@ -48,6 +49,7 @@ export default function HomePage() {
       <CityExperience />
       <InvestorTeaser />
       <CTASection />
+      <PartnersMarquee />
       <FinalCTASection />
     </>
   );
