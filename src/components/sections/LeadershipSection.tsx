@@ -63,7 +63,7 @@ const members = [
   },
   {
     name: "Moses Kanu",
-    role: "Hiring Manager",
+    role: "Human Resources",
     line: "Driving human resources strategy, recruitment, talent development, and people performance across Phoenix Creed Energy.",
     photo: "/team-moses.jpg",
     facePos: "center 18%",
