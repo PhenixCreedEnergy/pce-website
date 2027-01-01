@@ -476,7 +476,7 @@ export function ChargingCTA() {
             </div>
 
             <p className="m-0 text-[11px] leading-relaxed tracking-[0.12em] uppercase font-medium" style={{ color: "rgba(255,255,255,0.35)" }}>
-              Trusted by fleet operators · Backed by institutional investors · ISO-certified infrastructure
+              Trusted by fleet operators · ISO-certified infrastructure
             </p>
           </div>
 

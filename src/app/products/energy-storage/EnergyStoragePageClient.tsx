@@ -1077,7 +1077,7 @@ export default function EnergyStoragePageClient() {
                   Request a Quote <ArrowRight size={15} />
                 </Link>
                 <Link
-                  href="/investors"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-full font-medium text-sm transition-colors duration-200 hover:bg-white/15"
                   style={{ padding: "16px 36px", background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.28)", color: "rgba(255,255,255,0.92)", textDecoration: "none", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}
                 >

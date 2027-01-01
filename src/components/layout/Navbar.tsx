@@ -46,6 +46,7 @@ const PRODUCTS: ProductItem[] = [
 const NAV: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Products", products: true },
+  { label: "Our Work", href: "/projects" },
   {
     label: "Company",
     dropdown: [
@@ -378,6 +379,7 @@ function MobileDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
   const navLinks: { label: string; href?: string; sub?: typeof mobileProducts; subKey?: string; active?: boolean }[] = [
     { label: "Home",      href: "/",          active: pathname === "/" },
     { label: "Products",  subKey: "Products", sub: mobileProducts, active: ["/charging-network", "/pce-app", "/products"].some(p => pathname.startsWith(p)) },
+    { label: "Our Work",  href: "/projects", active: pathname.startsWith("/projects") },
     { label: "Company",   subKey: "Company",  sub: mobileCompany,  active: pathname.startsWith("/about") },
     { label: "Contact",   href: "/contact",   active: pathname === "/contact" },
   ];

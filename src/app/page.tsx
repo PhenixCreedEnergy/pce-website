@@ -5,7 +5,7 @@ import { PartnersMarquee } from "@/components/sections/PartnersMarquee";
 import { WhatWeBuild } from "@/components/sections/WhatWeBuild";
 import { AppPreviewSection } from "@/components/sections/AppPreviewSection";
 import { CityExperience } from "@/components/sections/CityExperience";
-import { InvestorTeaser } from "@/components/sections/InvestorTeaser";
+import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { CTASection } from "@/components/sections/CTASection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
 import { createPageMetadata, siteName, siteUrl } from "@/lib/seo";
@@ -47,7 +47,7 @@ export default function HomePage() {
       <WhatWeBuild />
       <AppPreviewSection />
       <CityExperience />
-      <InvestorTeaser />
+      <FeaturedProjects />
       <CTASection />
       <PartnersMarquee />
       <FinalCTASection />

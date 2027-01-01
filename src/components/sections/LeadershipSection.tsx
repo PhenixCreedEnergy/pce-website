@@ -37,7 +37,7 @@ const members = [
   {
     name: "Dirisu Favour",
     role: "Chief Financial Officer",
-    line: "Managing finance, investment strategy, budgeting, and sustainable company growth.",
+    line: "Managing finance, financial strategy, budgeting, and sustainable company growth.",
     photo: "/team-favour.jpg",
     facePos: "center 35%",
     initials: "DF",

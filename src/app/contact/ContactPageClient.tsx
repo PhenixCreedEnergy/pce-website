@@ -17,7 +17,7 @@ const offices = [
 
 const inquiryTypes = [
   "General inquiry", "EV Service & Maintenance", "Fleet partnership", "Property partnership",
-  "Investor relations", "Press & media", "Support",
+  "Press & media", "Support",
 ];
 
 export default function ContactPage() {
@@ -52,7 +52,7 @@ export default function ContactPage() {
               <aside className="border-b border-pce-border bg-pce-gray-light/60 p-5 sm:p-8 lg:border-b-0 lg:border-r">
                 <h2 className="text-lg font-bold text-pce-dark">Start a conversation</h2>
                 <p className="mt-3 text-sm leading-6 text-pce-gray">
-                  For partnerships, EV service, fleet solutions, investor relations, and support.
+                  For partnerships, EV service, fleet solutions, projects, and support.
                 </p>
 
                 <div className="mt-8 space-y-5">

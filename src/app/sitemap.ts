@@ -5,7 +5,7 @@ const routes = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/charging-network", changeFrequency: "weekly", priority: 0.9 },
   { path: "/pce-app", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/investors", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/projects", changeFrequency: "weekly", priority: 0.9 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/careers", changeFrequency: "monthly", priority: 0.6 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.7 },

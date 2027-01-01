@@ -262,7 +262,7 @@ export function CTASection() {
             className="text-xs tracking-widest uppercase font-medium mb-14"
             style={{ color: "rgba(255,255,255,0.30)" }}
           >
-            Trusted by fleet operators · Backed by institutional investors · ISO-certified infrastructure
+            Trusted by fleet operators · ISO-certified infrastructure
           </motion.p>
 
           {/* Divider */}

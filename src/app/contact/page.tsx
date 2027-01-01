@@ -5,7 +5,7 @@ import ContactPageClient from "./ContactPageClient";
 export const metadata: Metadata = createPageMetadata({
   title: "Contact Phoenix Creed Energy",
   description:
-    "Contact Phoenix Creed Energy for EV charging partnerships, fleet solutions, investor relations, EV service appointments, support, and press inquiries across Africa.",
+    "Contact Phoenix Creed Energy for EV charging partnerships, fleet solutions, EV service appointments, support, and press inquiries across Africa.",
   path: "/contact",
 });
 
