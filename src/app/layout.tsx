@@ -68,13 +68,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#030508",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${roboto.variable} font-sans antialiased bg-white text-pce-dark`}>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('pce-theme')==='light')document.documentElement.classList.remove('dark')}catch(e){}" }} />
+      </head>
+      <body className={`${roboto.variable} font-sans antialiased text-pce-dark`}>
         <Navbar />
         <main>{children}</main>
         <Footer />

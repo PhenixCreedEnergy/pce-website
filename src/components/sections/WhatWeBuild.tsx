@@ -48,7 +48,7 @@ function GlassCard({ card, index }: { card: typeof cards[0]; index: number }) {
             width: "100%",
             borderRadius: 24,
             padding: "36px 28px 40px",
-            background: "rgba(255,255,255,0.72)",
+            background: "var(--glass)",
             backdropFilter: "blur(24px)",
             WebkitBackdropFilter: "blur(24px)",
             border: hovered
@@ -89,14 +89,14 @@ function GlassCard({ card, index }: { card: typeof cards[0]; index: number }) {
 
           {/* Title */}
           <h3 style={{
-            fontSize: "1.1rem", fontWeight: 700, color: "#0d1421",
+            fontSize: "1.1rem", fontWeight: 700, color: "var(--ink)",
             marginBottom: 10, lineHeight: 1.3, letterSpacing: "-0.01em",
           }}>
             {card.title}
           </h3>
 
           {/* Description */}
-          <p style={{ fontSize: "0.9rem", color: "rgba(0,0,0,0.48)", lineHeight: 1.7, margin: 0 }}>
+          <p style={{ fontSize: "0.9rem", color: "rgb(var(--ink-rgb) / 0.60)", lineHeight: 1.7, margin: 0 }}>
             {card.desc}
           </p>
         </div>
@@ -128,7 +128,7 @@ export function WhatWeBuild() {
   const headerInView = useInView(headerRef, { once: true, margin: "-8%" });
 
   return (
-    <section style={{ background: "linear-gradient(180deg, #ffffff 0%, #F5FAFF 100%)", padding: "80px 0 96px" }}>
+    <section style={{ background: "linear-gradient(180deg, var(--page) 0%, var(--surface-2) 100%)", padding: "80px 0 96px" }}>
       <div className="section-padding max-w-[1300px] mx-auto">
 
         {/* Header */}
@@ -139,18 +139,18 @@ export function WhatWeBuild() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           style={{ textAlign: "center", marginBottom: 56 }}
         >
-          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(0,0,0,0.32)", marginBottom: 18 }}>
+          <p style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: "rgb(var(--ink-rgb) / 0.44)", marginBottom: 18 }}>
             What We Build
           </p>
           <h2 style={{
-            fontSize: "clamp(1.9rem, 3.8vw, 3rem)", fontWeight: 700, color: "#0d1421",
+            fontSize: "clamp(1.9rem, 3.8vw, 3rem)", fontWeight: 700, color: "var(--ink)",
             lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: 18,
             maxWidth: 680, marginLeft: "auto", marginRight: "auto",
           }}>
             Building the infrastructure layer for Africa&apos;s electric future.
           </h2>
           <p style={{
-            fontSize: "1.05rem", color: "rgba(0,0,0,0.48)", lineHeight: 1.75,
+            fontSize: "1.05rem", color: "rgb(var(--ink-rgb) / 0.60)", lineHeight: 1.75,
             maxWidth: 540, marginLeft: "auto", marginRight: "auto",
           }}>
             Phoenix Creed Energy develops EV charging infrastructure, energy storage systems,

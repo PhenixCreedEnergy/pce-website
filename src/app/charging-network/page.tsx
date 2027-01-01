@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
 import { createPageMetadata } from "@/lib/seo";
+import { CarShowcase } from "@/components/sections/CarShowcase";
 import { BuiltToLast, ChargingCTA, ChargingSpeeds, NetworkCoverage } from "./ChargingNetworkSections";
 
 export const metadata: Metadata = createPageMetadata({
@@ -22,14 +23,17 @@ export default function ChargingNetworkPage() {
     <>
       {/* ── Full-width cinematic hero ── */}
       <section className="relative overflow-hidden" style={{ height: "100vh", minHeight: 680 }}>
-        {/* Background image */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: "url('/charging-hub.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center 40%",
-          }}
+        {/* Background video */}
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src="/hero/charging-hero.mp4"
+          poster="/hero/charging-hero-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
         />
 
         {/* Layered overlays */}
@@ -90,9 +94,13 @@ export default function ChargingNetworkPage() {
         </div>
       </section>
 
+      {/* Cars our stations charge */}
+      <CarShowcase />
       <NetworkCoverage />
-      <ChargingSpeeds />
-      <BuiltToLast />
+      <div className="theme-light bg-white text-pce-dark">
+        <ChargingSpeeds />
+        <BuiltToLast />
+      </div>
       <ChargingCTA />
     </>
   );

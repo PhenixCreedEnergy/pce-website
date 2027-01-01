@@ -60,7 +60,7 @@ export default function AboutPage() {
         <div className="section-padding max-w-[860px] mx-auto text-center">
           <p
             className="text-[11px] font-bold tracking-[0.18em] uppercase mb-10"
-            style={{ color: "rgba(0,0,0,0.32)" }}
+            style={{ color: "rgb(var(--ink-rgb) / 0.44)" }}
           >
             Our Vision
           </p>

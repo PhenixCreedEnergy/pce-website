@@ -11,5 +11,5 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function SolarCalculatorPage() {
-  return <SolarCalculatorClient />;
+  return <div className="theme-light bg-white text-pce-dark"><SolarCalculatorClient /></div>;
 }

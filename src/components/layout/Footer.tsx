@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
+import { FooterWordmark } from "./FooterWordmark";
 
 const columns = [
   {
@@ -119,6 +120,9 @@ export function Footer() {
         </div>
 
       </div>
+
+      {/* Closing wordmark */}
+      <FooterWordmark />
     </footer>
   );
 }

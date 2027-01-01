@@ -11,5 +11,5 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function EnergyStoragePage() {
-  return <EnergyStoragePageClient />;
+  return <div className="theme-light bg-white text-pce-dark"><EnergyStoragePageClient /></div>;
 }
