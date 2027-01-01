@@ -63,8 +63,8 @@ const members = [
   },
   {
     name: "Moses Kanu",
-    role: "COO / HR",
-    line: "Driving organisational operations, human resources strategy, talent development, and cross-functional performance across Phoenix Creed Energy.",
+    role: "Hiring Manager",
+    line: "Driving human resources strategy, recruitment, talent development, and people performance across Phoenix Creed Energy.",
     photo: "/team-moses.jpg",
     facePos: "center 18%",
     initials: "MK",
@@ -87,6 +87,15 @@ const members = [
     facePos: "center 35%",
     initials: "IN",
     color: "#c084fc",
+  },
+  {
+    name: "Nna Stephanie",
+    role: "Business Development Manager",
+    line: "Building partnerships, winning new clients and growing Phoenix Creed Energy's presence in new markets.",
+    photo: "/team-stephanie.jpg",
+    facePos: "center 30%",
+    initials: "NS",
+    color: "#fbbf24",
   },
 ];
 
