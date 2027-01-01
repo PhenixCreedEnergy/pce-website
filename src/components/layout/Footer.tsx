@@ -22,11 +22,11 @@ const columns = [
     ],
   },
   {
-    heading: "Investors",
+    heading: "Our Work",
     links: [
-      { label: "Overview",          href: "/investors" },
-      { label: "Financial Reports", href: "/investors" },
-      { label: "ESG",               href: "/investors" },
+      { label: "All Projects",   href: "/projects" },
+      { label: "Energy Storage", href: "/projects#bess-800kva" },
+      { label: "Solar",          href: "/projects#river-solar" },
     ],
   },
   {

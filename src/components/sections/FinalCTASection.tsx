@@ -87,7 +87,7 @@ export function FinalCTASection() {
           className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4"
         >
           <Link
-            href="/investors"
+            href="/projects"
             className="inline-flex items-center justify-center gap-2.5 rounded-full font-semibold text-white transition-all duration-200"
             style={{
               padding: "16px 40px", fontSize: 15,
@@ -105,7 +105,7 @@ export function FinalCTASection() {
               el.style.transform = "translateY(0)";
             }}
           >
-            Investor Relations <ArrowRight size={16} />
+            See Our Work <ArrowRight size={16} />
           </Link>
 
           <Link

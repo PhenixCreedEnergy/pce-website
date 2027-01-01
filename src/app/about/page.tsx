@@ -95,11 +95,11 @@ export default function AboutPage() {
           </h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/investors"
+              href="/projects"
               className="inline-flex items-center gap-2.5 rounded-full font-semibold text-white"
               style={{ padding: "14px 36px", fontSize: 15, background: "#0058B3", boxShadow: "0 4px 28px rgba(0,88,179,0.50)" }}
             >
-              Investor Relations <ArrowRight size={16} />
+              See Our Work <ArrowRight size={16} />
             </Link>
             <Link
               href="/contact"
