@@ -80,15 +80,6 @@ const members = [
     color: "#f9a8d4",
   },
   {
-    name: "Iheanacho Excel Ndioma",
-    role: "Business Development Manager",
-    line: "Driving new business, nurturing client accounts and expanding Phoenix Creed Energy's footprint across new markets.",
-    photo: "/team-excel.jpg",
-    facePos: "center 35%",
-    initials: "IN",
-    color: "#c084fc",
-  },
-  {
     name: "Nna Stephanie",
     role: "Business Development Manager",
     line: "Building partnerships, winning new clients and growing Phoenix Creed Energy's presence in new markets.",
