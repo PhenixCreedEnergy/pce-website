@@ -5,6 +5,34 @@
 @layer base {
   :root {
     color-scheme: light;
+    --page: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #F5F7FA;
+    --tint: #EEF5FF;
+    --glass: rgba(255,255,255,0.76);
+    --ink: #0d1421;
+    --ink-rgb: 0 0 0;
+    --c-dark: 17 17 17;
+    --c-gray: 107 114 128;
+    --c-gray-light: 245 247 250;
+    --c-border: 229 231 235;
+    --showcase: #F0F0EE;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --page: #030508;
+    --surface: #0d121b;
+    --surface-2: #080c13;
+    --tint: #0b1626;
+    --glass: rgba(16,23,34,0.78);
+    --ink: #f2f6fb;
+    --ink-rgb: 255 255 255;
+    --c-dark: 242 246 251;
+    --c-gray: 158 169 186;
+    --c-gray-light: 8 12 19;
+    --c-border: 35 44 58;
+    --showcase: #05080d;
   }
 
   * {
@@ -23,7 +51,8 @@
   }
 
   body {
-    @apply bg-white text-pce-dark;
+    @apply text-pce-dark;
+    background-color: var(--page);
     font-family: var(--font-roboto), Arial, Helvetica, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     width: 100%;
@@ -38,10 +67,9 @@
     font: inherit;
   }
 
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { @apply bg-white; }
-  ::-webkit-scrollbar-thumb { @apply bg-deep-blue/20 rounded-full; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-deep-blue/40; }
+  /* Hidden page scrollbar: its reserved gutter showed as a white strip beside the full-bleed hero */
+  html { scrollbar-width: none; -ms-overflow-style: none; }
+  ::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
   ::selection {
     background: rgba(0, 88, 179, 0.15);
@@ -63,8 +91,9 @@
 
   /* Surfaces */
   .surface {
-    @apply bg-white rounded-2xl;
-    border: 1px solid #E5E7EB;
+    @apply rounded-2xl;
+    background: var(--surface);
+    border: 1px solid rgb(var(--c-border));
     box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06);
   }
 
@@ -156,3 +185,43 @@
     font-size: clamp(2.35rem, 8.5vw, 2.8rem) !important;
   }
 }
+
+/* ── Scroll-driven story hero ────────────────────────────────────
+   .story-track is the tall scroll runway; .story-pin is the sticky
+   viewport-sized frame. svh keeps it stable under mobile browser bars.
+─────────────────────────────────────────────────────────────────── */
+.story-track { height: 408vh; height: 408svh; }
+.story-pin   { height: 100vh;  height: 100svh; }
+
+@media (max-width: 767px) {
+  .story-track { height: 336vh; height: 336svh; }
+}
+
+/* Scroll-driven car showcase (charging-network page) */
+.cars-track { height: 400vh; height: 400svh; }
+.cars-pin   { height: 100vh;  height: 100svh; }
+@media (max-width: 767px) { .cars-track { height: 320vh; height: 320svh; } }
+
+/* ── Footer closing wordmark ───────────────────────────────────── */
+.footer-wordmark {
+  padding-top: clamp(8px, 2vw, 28px);
+  padding-bottom: clamp(14px, 2.6vw, 44px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 80%, rgba(0,0,0,0) 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 80%, rgba(0,0,0,0) 100%);
+}
+.footer-wordmark-text { font-size: 15.4vw; }
+@media (min-width: 768px) { .footer-wordmark-text { font-size: 8.2vw; } }
+@media (min-width: 1700px) { .footer-wordmark-text { font-size: 138px; } }
+
+.wm-gradient {
+  color: rgba(255, 255, 255, 0.14);
+  padding-right: 0.04em;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ── Black theme overrides ─────────────────────────────────────── */
+.dark .bg-white:not(a):not(.h-2) { background-color: var(--page); }
+.dark .surface.bg-white, .dark main .border.bg-white, .dark input.bg-white, .dark textarea.bg-white, .dark select.bg-white { background-color: var(--surface); }
+.dark .chip, .dark .chip-accent { background: rgba(48,231,237,0.12); color: #7fdcff; }
+.dark .text-gradient-dark { background-image: linear-gradient(180deg, #ffffff 0%, #b8c4d6 100%); }

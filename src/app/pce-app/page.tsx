@@ -121,7 +121,7 @@ export default function PCEAppPage() {
                 style={
                   plan.highlight
                     ? { background: "#0058B3", boxShadow: "0 8px 32px rgba(0,88,179,0.25)" }
-                    : { background: "#F5F7FA", border: "0.5px solid #E5E7EB" }
+                    : { background: "var(--surface-2)", border: "0.5px solid rgb(var(--c-border))" }
                 }
               >
                 {plan.highlight && (

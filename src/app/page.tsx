@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { StatsSection } from "@/components/sections/StatsSection";
 import { WhatWeBuild } from "@/components/sections/WhatWeBuild";
 import { AppPreviewSection } from "@/components/sections/AppPreviewSection";
+import { CityExperience } from "@/components/sections/CityExperience";
 import { InvestorTeaser } from "@/components/sections/InvestorTeaser";
 import { CTASection } from "@/components/sections/CTASection";
 import { FinalCTASection } from "@/components/sections/FinalCTASection";
@@ -44,6 +45,7 @@ export default function HomePage() {
       <StatsSection />
       <WhatWeBuild />
       <AppPreviewSection />
+      <CityExperience />
       <InvestorTeaser />
       <CTASection />
       <FinalCTASection />

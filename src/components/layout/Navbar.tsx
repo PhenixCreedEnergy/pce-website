@@ -5,8 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, BarChart2, Users, Info, UserCircle, X } from "lucide-react";
+import { ChevronDown, Info, UserCircle, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
 /* ─── Types ──────────────────────────────────────────────────── */
 type DropdownItem = {
@@ -44,13 +45,6 @@ const PRODUCTS: ProductItem[] = [
 const NAV: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Products", products: true },
-  {
-    label: "Investors",
-    dropdown: [
-      { label: "Financial Reports",  href: "/investors#revenue-growth", description: "Audited statements, KPIs, and unit economics", icon: BarChart2 },
-      { label: "Investor Relations", href: "/investors", description: "Connect with the PCE investor relations team",  icon: Users },
-    ],
-  },
   {
     label: "Company",
     dropdown: [
@@ -382,7 +376,6 @@ function MobileDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
   const navLinks: { label: string; href?: string; sub?: typeof mobileProducts; subKey?: string; active?: boolean }[] = [
     { label: "Home",      href: "/",          active: pathname === "/" },
     { label: "Products",  subKey: "Products", sub: mobileProducts, active: ["/charging-network", "/pce-app", "/products"].some(p => pathname.startsWith(p)) },
-    { label: "Investors", href: "/investors", active: pathname.startsWith("/investors") },
     { label: "Company",   subKey: "Company",  sub: mobileCompany,  active: pathname.startsWith("/about") },
     { label: "Contact",   href: "/contact",   active: pathname === "/contact" },
   ];
@@ -567,6 +560,9 @@ export function Navbar() {
             ))}
           </ul>
 
+          <div className="flex items-center gap-2.5 lg:gap-3">
+          <ThemeToggle />
+
           {/* Desktop CTA */}
           <Link
             href="/contact"
@@ -595,6 +591,7 @@ export function Navbar() {
           >
             Menu
           </button>
+          </div>
         </div>
       </header>
 

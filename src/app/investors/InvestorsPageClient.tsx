@@ -141,9 +141,9 @@ export default function InvestorsPage() {
           {keyMetrics.map((m, i) => (
             <Reveal key={m.label} delay={i * 0.08}>
               <div className="rounded-xl md:rounded-2xl p-5 md:p-8 group cursor-default transition-all duration-300"
-                style={{ background: "#F5F7FA", border: "0.5px solid #E5E7EB" }}
+                style={{ background: "var(--surface-2)", border: "0.5px solid rgb(var(--c-border))" }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,88,179,0.25)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(0,88,179,0.08)"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "#E5E7EB"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}>
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = "rgb(var(--c-border))"; (e.currentTarget as HTMLElement).style.boxShadow = "none"; }}>
                 <div className="text-3xl md:text-5xl font-bold mb-1 tracking-tight" style={{ color: "#0058B3" }}>{m.value}</div>
                 <div className="font-semibold text-pce-dark mb-1">{m.label}</div>
                 <div className="text-pce-gray text-xs">{m.sub}</div>
@@ -230,7 +230,7 @@ export default function InvestorsPage() {
               <p className="text-xs font-bold tracking-[0.15em] text-pce-gray uppercase mb-5">Per-Station Metrics</p>
               <div className="space-y-4">
                 {unitEconomics.map((u, i) => (
-                  <div key={u.label} className="flex items-center justify-between py-3 border-b" style={{ borderColor: "#F0F2F5" }}>
+                  <div key={u.label} className="flex items-center justify-between py-3 border-b" style={{ borderColor: "rgb(var(--c-border))" }}>
                     <div>
                       <p className="font-medium text-pce-dark text-sm">{u.label}</p>
                       <p className="text-xs text-pce-gray">{u.note}</p>

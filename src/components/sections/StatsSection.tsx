@@ -50,7 +50,7 @@ function GlassStatCard({ numericValue, value, suffix = "", label, description, a
       className="group relative cursor-default"
       style={{
         borderRadius: 24,
-        background: "rgba(255,255,255,0.72)",
+        background: "var(--glass)",
         backdropFilter: "blur(18px)",
         WebkitBackdropFilter: "blur(18px)",
         border: "1px solid rgba(48,231,237,0.30)",
@@ -109,7 +109,7 @@ export function StatsSection() {
     <section
       ref={sectionRef}
       className="relative overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #F5F7FA 0%, #ffffff 100%)" }}
+      style={{ background: "linear-gradient(180deg, var(--surface-2) 0%, var(--page) 100%)" }}
     >
       {/* Subtle grid background */}
       <div
@@ -210,7 +210,7 @@ export function StatsSection() {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="absolute -bottom-5 -left-4 md:-left-8"
               style={{
-                background: "rgba(255,255,255,0.82)",
+                background: "var(--glass)",
                 backdropFilter: "blur(20px)",
                 WebkitBackdropFilter: "blur(20px)",
                 border: "1px solid rgba(48,231,237,0.30)",

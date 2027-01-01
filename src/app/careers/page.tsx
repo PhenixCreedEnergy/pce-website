@@ -100,7 +100,7 @@ export default function CareersPage() {
               {teams.map((team) => {
                 const Icon = team.icon;
                 return (
-                  <div key={team.title} className="rounded-xl md:rounded-2xl p-5 md:p-6" style={{ background: "#F5F7FA", border: "1px solid #E5E7EB" }}>
+                  <div key={team.title} className="rounded-xl md:rounded-2xl p-5 md:p-6" style={{ background: "var(--surface-2)", border: "1px solid rgb(var(--c-border))" }}>
                     <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: "rgba(0,88,179,0.08)", color: "#0058B3" }}>
                       <Icon size={21} />
                     </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { NetworkMapSection } from "@/components/sections/NetworkMapSection";
+import { CarShowcase } from "@/components/sections/CarShowcase";
 import { Zap, Clock, Shield, Wifi, ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/seo";
@@ -21,7 +22,7 @@ const tiers = [
     type: "AC Level 2",
     time: "~4 hours",
     ideal: "Hotels & offices",
-    style: { background: "#F5F7FA", border: "0.5px solid #E5E7EB" },
+    style: { background: "var(--surface-2)", border: "0.5px solid rgb(var(--c-border))" },
     badge: null,
     dark: false,
   },
@@ -31,7 +32,7 @@ const tiers = [
     type: "DC Fast Charge",
     time: "~30 min",
     ideal: "Shopping centres",
-    style: { background: "#EEF5FF", border: "0.5px solid rgba(0,88,179,0.2)" },
+    style: { background: "var(--tint)", border: "0.5px solid rgba(0,88,179,0.2)" },
     badge: "Popular",
     dark: false,
   },
@@ -57,7 +58,6 @@ const features = [
 const liveStats = [
   { value: "2,487", label: "Stations Online", shortLabel: "Online", dot: "#30E7ED" },
   { value: "1,204", label: "Active Sessions",  shortLabel: "Active", dot: "#22d3ee" },
-  { value: "98.7%", label: "Network Uptime",   shortLabel: "Uptime", dot: "#30E7ED" },
 ];
 
 export default function ChargingNetworkPage() {
@@ -65,18 +65,21 @@ export default function ChargingNetworkPage() {
     <>
       {/* ── Full-width cinematic hero ── */}
       <section className="relative overflow-hidden" style={{ height: "100vh", minHeight: 680 }}>
-        {/* Background image */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: "url('/charging-hub.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center 40%",
-          }}
+        {/* Background video */}
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src="/hero/charging-hero.mp4"
+          poster="/hero/charging-hero-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
         />
 
         {/* Layered overlays */}
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(4,8,20,0.82) 0%, rgba(4,8,20,0.42) 56%, rgba(4,8,20,0.18) 100%)" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to right, rgba(4,8,20,0.86) 0%, rgba(4,8,20,0.55) 52%, rgba(4,8,20,0.28) 100%)" }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(4,8,20,0.88) 0%, rgba(4,8,20,0.30) 50%, transparent 78%)" }} />
 
         {/* Grid */}
@@ -148,6 +151,9 @@ export default function ChargingNetworkPage() {
           <ChevronDown size={16} style={{ color: "rgba(48,231,237,0.6)" }} className="animate-bounce" />
         </div>
       </section>
+
+      {/* ── Cars our stations charge ── */}
+      <CarShowcase />
 
       {/* ── Mission Control Map (dark dashboard) ── */}
       <NetworkMapSection />
